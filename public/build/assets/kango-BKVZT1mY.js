@@ -1,0 +1,1 @@
+var e=[`Makanan & minuman`,`Makanan`,`Minuman`,`Camilan`];export{e as t};

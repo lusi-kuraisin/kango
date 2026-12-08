@@ -1,0 +1,1 @@
+var e=e=>`Rp`+e.toLocaleString(`id-ID`);export{e as t};
