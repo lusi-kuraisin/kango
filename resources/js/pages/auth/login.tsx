@@ -1,15 +1,15 @@
-import { Form, Head, Link } from '@inertiajs/react';
-import { ArrowRight, LoaderCircle } from 'lucide-react';
-import { useState } from 'react';
-import AuthShell from '@/components/kango/auth-shell';
+import { Form, Head, Link } from "@inertiajs/react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { useState } from "react";
+import AuthShell from "@/components/kango/auth-shell";
 import {
     FieldError,
     PasswordField,
     TextField,
-} from '@/components/kango/form-field';
-import { register } from '@/routes';
-import { store } from '@/routes/login';
-import { request } from '@/routes/password';
+} from "@/components/kango/form-field";
+import { register } from "@/routes";
+import { store } from "@/routes/login";
+import { request } from "@/routes/password";
 
 type Props = {
     status?: string;
@@ -18,19 +18,19 @@ type Props = {
 };
 
 const ROLES = [
-    { value: 'mahasiswa', label: 'Mahasiswa' },
-    { value: 'pedagang', label: 'Pedagang' },
-    { value: 'admin', label: 'Admin' },
+    { value: "mahasiswa", label: "Mahasiswa" },
+    { value: "pedagang", label: "Pedagang" },
+    { value: "admin", label: "Admin" },
 ] as const;
 
-type Role = (typeof ROLES)[number]['value'];
+type Role = (typeof ROLES)[number]["value"];
 
 export default function Login({
     status,
     canResetPassword,
     canRegister,
 }: Props) {
-    const [role, setRole] = useState<Role>('mahasiswa');
+    const [role, setRole] = useState<Role>("mahasiswa");
 
     return (
         <AuthShell
@@ -48,7 +48,7 @@ export default function Login({
 
             <Form
                 {...store.form()}
-                resetOnSuccess={['password']}
+                resetOnSuccess={["password"]}
                 className="flex flex-col gap-5"
             >
                 {({ processing, errors }) => (
@@ -73,10 +73,10 @@ export default function Login({
                                             aria-selected={active}
                                             onClick={() => setRole(r.value)}
                                             className={
-                                                'h-9 rounded-lg text-xs font-medium transition focus-visible:ring-2 focus-visible:ring-kg-green/40 focus-visible:outline-none ' +
+                                                "h-9 rounded-lg text-xs font-medium transition focus-visible:ring-2 focus-visible:ring-kg-green/40 focus-visible:outline-none " +
                                                 (active
-                                                    ? 'bg-white font-semibold text-kg-green shadow-sm ring-1 ring-kg-green/30 lg:ring-0'
-                                                    : 'text-kg-muted hover:text-kg-ink')
+                                                    ? "bg-white font-semibold text-kg-green shadow-sm ring-1 ring-kg-green/30 lg:ring-0"
+                                                    : "text-kg-muted hover:text-kg-ink")
                                             }
                                         >
                                             {r.label}
@@ -140,7 +140,7 @@ export default function Login({
 
             {canRegister && (
                 <p className="mt-6 text-center text-sm text-kg-muted">
-                    Belum punya akun?{' '}
+                    Belum punya akun?{" "}
                     <Link
                         href={register()}
                         className="font-semibold text-kg-green hover:underline"
@@ -150,8 +150,11 @@ export default function Login({
                 </p>
             )}
             <p className="mt-3 text-center text-sm text-kg-muted">
-                Punya kantin?{' '}
-                <Link href="/daftar-pedagang" className="font-semibold text-kg-green hover:underline">
+                Punya kantin?{" "}
+                <Link
+                    href="/daftar-pedagang"
+                    className="font-semibold text-kg-green hover:underline"
+                >
                     Daftar sebagai pedagang
                 </Link>
             </p>

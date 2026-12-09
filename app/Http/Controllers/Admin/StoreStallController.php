@@ -24,12 +24,12 @@ class StoreStallController extends Controller
             'name' => ['required', 'string', 'max:80'],
             'owner_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'max:72'],
+            'password' => ['required', 'string', 'min:6', 'max:72'],
             'location_code' => ['required', 'regex:/^[A-Z]\d{2}$/', 'unique:stalls,location_code'],
             'menu_type' => ['required', Rule::in(Stall::MENU_TYPES)],
         ], [
             'email.unique' => 'Email ini sudah terdaftar.',
-            'password.min' => 'Kata sandi awal minimal 8 karakter.',
+            'password.min' => 'Kata sandi awal minimal 6 karakter.',
             'location_code.regex' => 'Format lokasi: satu huruf dan dua angka, contoh A03.',
             'location_code.unique' => 'Lokasi ini sudah dipakai gerai lain.',
         ]);

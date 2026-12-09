@@ -2,25 +2,23 @@
 
 namespace App\Concerns;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Validation\Rules\Password;
-
 trait PasswordValidationRules
 {
     /**
-     * Get the validation rules used to validate passwords.
+     * Aturan kata sandi KanGO: minimal 6 karakter, tanpa syarat huruf besar/angka/simbol.
+     * Dipakai oleh register, daftar pedagang, reset kata sandi, dan ganti kata sandi.
      *
-     * @return array<int, Password|ValidationRule|array<mixed>|string>
+     * @return array<int, string>
      */
     protected function passwordRules(): array
     {
-        return ['required', 'string', Password::default(), 'confirmed'];
+        return ['required', 'string', 'min:6', 'confirmed'];
     }
 
     /**
-     * Get the validation rules used to validate the current password.
+     * Aturan untuk kata sandi saat ini (dipakai fitur bawaan starter).
      *
-     * @return array<int, Password|ValidationRule|array<mixed>|string>
+     * @return array<int, string>
      */
     protected function currentPasswordRules(): array
     {

@@ -156,7 +156,7 @@ export default function MenuPage({ menus }: { menus: Menu[] }) {
                         berarti.
                     </p>
                 </div>
-                <div className="lg:w-[560px]">{search}</div>
+                <div className="lg:w-140">{search}</div>
             </div>
 
             {/* Judul + chip (mobile) */}
@@ -183,7 +183,7 @@ export default function MenuPage({ menus }: { menus: Menu[] }) {
                 </div>
                 <div className="relative min-h-64">
                     <img
-                        src="/images/login-hero.jpg"
+                        src="/images/login-hero.png"
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover"
                     />
